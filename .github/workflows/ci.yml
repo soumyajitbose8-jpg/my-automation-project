@@ -30,4 +30,6 @@ jobs:
           name: test-reports
           path: |
             target/surefire-reports/
-            test-output/
+            test-output/screenshots/
+
+            
