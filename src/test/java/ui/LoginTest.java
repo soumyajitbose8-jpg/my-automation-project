@@ -10,6 +10,7 @@ import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
+import org.openqa.selenium.chrome.ChromeOptions; 
 
 import java.time.Duration;
 
@@ -27,7 +28,16 @@ public class LoginTest {
     @BeforeClass
     public void setUp() {
         
-        driver = new ChromeDriver();
+        //driver = new ChromeDriver(); --Commenting because of issue in deploying
+
+    	//Replacing with step 34-39
+    	ChromeOptions options = new ChromeOptions();
+    	options.addArguments("--headless=new");
+    	options.addArguments("--no-sandbox");
+    	options.addArguments("--disable-dev-shm-usage");
+    	options.addArguments("--window-size=1920,1080");
+    	driver = new ChromeDriver(options);
+    	
         driver.manage().window().maximize();
         wait = new WebDriverWait(driver, Duration.ofSeconds(15));
     }
