@@ -54,8 +54,8 @@ jobs:
           java-version: '17'
           cache: maven
           server-id: github
-          server-username-env-var: GITHUB_ACTOR
-          server-password-env-var: GITHUB_TOKEN
+          server-username: ${{ github.actor }}
+          server-password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Publish Maven package to GitHub Packages
         run: |
