@@ -34,6 +34,7 @@ jobs:
             test-output/screenshots/
 
   # CD - Publish Maven artifact to GitHub Packages
+  
   deploy:
     needs: test
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -54,8 +55,19 @@ jobs:
           java-version: '17'
           cache: maven
           server-id: github
-          server-username: ${{ github.actor }}
-          server-password: ${{ secrets.GITHUB_TOKEN }}
+          server-username: GITHUB_ACTOR
+          server-password: GITHUB_TOKEN
+
+      - name: Publish Maven package to GitHub Packages
+        run: |
+          mvn --batch-mode package \
+            org.apache.maven.plugins:maven-deploy-plugin:3.1.3:deploy \
+            -DskipTests \
+            -DaltDeploymentRepository=github::https://maven.pkg.github.com/${GITHUB_REPOSITORY}
+        env:
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
 
       - name: Publish Maven package to GitHub Packages
         run: |
